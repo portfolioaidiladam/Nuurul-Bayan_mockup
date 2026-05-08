@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Nuurul Bayan — Lebih Baik, Lebih Berprestasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0b3a6e;
+            --navy-deep: #062347;
+            --navy-soft: #154a87;
+            --gold: #f0b73a;
+            --gold-soft: #f7d785;
+            --cream: #fdf9f0;
+            --paper: #faf6ec;
+            --ink: #0a1f3d;
+            --muted: #5a6b85;
+            --line: #e6dec7;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .display { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.02em; }
+        .arabic-style { font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; }
+
+        /* Top announcement bar */
+        .announcement {
+            background: var(--navy-deep);
+            color: var(--gold-soft);
+            text-align: center;
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .announcement strong { color: #fff; }
+        .announcement .pulse {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(253, 249, 240, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            z-index: 100;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+        .logo-mark {
+            width: 44px;
+            height: 44px;
+            background: var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        .logo-text h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--navy-deep);
+        }
+        .logo-text span {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--navy); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .btn-primary {
+            background: var(--navy);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background: var(--navy-deep);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(11, 58, 110, 0.25);
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy-deep);
+        }
+        .btn-gold:hover { background: #e0a82a; }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            padding: 100px 40px 120px;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(240, 183, 58, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -200px;
+            left: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(11, 58, 110, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(11, 58, 110, 0.08);
+            color: var(--navy);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .eyebrow .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .hero h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(40px, 5.5vw, 68px);
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: -0.025em;
+            color: var(--navy-deep);
+            margin-bottom: 24px;
+        }
+        .hero h2 em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--navy);
+        }
+        .hero h2 .underline {
+            position: relative;
+            display: inline-block;
+        }
+        .hero h2 .underline::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 14px;
+            background: var(--gold-soft);
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .hero p.lead {
+            font-size: 18px;
+            color: var(--muted);
+            margin-bottom: 36px;
+            max-width: 540px;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 15px;
+        }
+
+        .ghost-link {
+            color: var(--navy);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 8px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .ghost-link:hover { border-color: var(--gold); }
+
+        .hero-meta {
+            margin-top: 48px;
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .meta-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(240, 183, 58, 0.2);
+            color: var(--navy-deep);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .meta-item strong {
+            color: var(--ink);
+            font-weight: 600;
+            display: block;
+        }
+
+        /* Hero visual */
+        .hero-visual {
+            position: relative;
+            height: 520px;
+        }
+        .visual-card {
+            position: absolute;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(11, 58, 110, 0.12);
+            padding: 24px;
+            border: 1px solid var(--line);
+        }
+        .visual-card.main {
+            top: 0;
+            left: 0;
+            right: 60px;
+            bottom: 60px;
+            background: var(--navy-deep);
+            color: #fff;
+            padding: 40px;
+            overflow: hidden;
+        }
+        .visual-card.main::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--gold) 0%, transparent 60%);
+            opacity: 0.2;
+        }
+        .visual-card.main h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .visual-card.main p {
+            color: var(--gold-soft);
+            font-size: 14px;
+            margin-bottom: 32px;
+            position: relative;
+        }
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            position: relative;
+        }
+        .countdown-item {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            padding: 16px 8px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .countdown-num {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+        }
+        .countdown-label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 6px;
+        }
+
+        .visual-card.float {
+            bottom: 0;
+            right: 0;
+            width: 240px;
+            padding: 18px;
+        }
+        .float-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .float-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            color: var(--navy-deep);
+        }
+        .float-name { font-size: 13px; font-weight: 600; }
+        .float-meta { font-size: 11px; color: var(--muted); }
+        .float-status {
+            background: #e8f5e8;
+            color: #2d6a2d;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .float-status::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #2d6a2d;
+            border-radius: 50%;
+        }
+
+        /* Stats bar */
+        .stats {
+            background: var(--navy-deep);
+            color: #fff;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .stats::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                    radial-gradient(circle at 20% 50%, rgba(240, 183, 58, 0.1) 0%, transparent 40%),
+                    radial-gradient(circle at 80% 50%, rgba(240, 183, 58, 0.08) 0%, transparent 40%);
+        }
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            position: relative;
+            text-align: center;
+        }
+        .stat-num {
+            font-family: 'Fraunces', serif;
+            font-size: 56px;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+        .stat-num sup { font-size: 32px; }
+        .stat-label {
+            margin-top: 12px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.75);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Section general */
+        section.content {
+            padding: 100px 40px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .section-head {
+            margin-bottom: 60px;
+            max-width: 720px;
+        }
+        .section-head h3 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--navy-deep);
+            margin-top: 16px;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+        .section-head h3 em {
+            font-style: italic;
+            font-weight: 400;
+        }
+        .section-head p {
+            font-size: 16px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* Programs */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .program-card {
+            background: #fff;
+            padding: 36px 32px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .program-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(11, 58, 110, 0.08);
+            border-color: var(--gold);
+        }
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+        .program-card:hover::before { transform: scaleX(1); }
+        .program-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--cream);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 24px;
+            color: var(--navy);
+        }
+        .program-card h4 {
+            font-family: 'Fraunces', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--navy-deep);
+            margin-bottom: 8px;
+        }
+        .program-card .tag {
+            font-size: 11px;
+            color: var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .program-card p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .program-card .arrow {
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        /* PPDB section */
+        .ppdb-section {
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+            color: #fff;
+            padding: 100px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .ppdb-section::before {
+            content: '';
+            position: absolute;
+            top: -300px;
+            right: -300px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(240, 183, 58, 0.15) 0%, transparent 60%);
+            border-radius: 50%;
+        }
+        .ppdb-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+        }
+        .ppdb-content .eyebrow {
+            background: rgba(240, 183, 58, 0.15);
+            color: var(--gold);
+        }
+        .ppdb-content h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+        .ppdb-content > p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+        .ppdb-steps {
+            list-style: none;
+            margin-bottom: 36px;
+        }
+        .ppdb-steps li {
+            display: flex;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 15px;
+        }
+        .ppdb-steps li:last-child { border-bottom: none; }
+        .step-num {
+            width: 32px;
+            height: 32px;
+            background: rgba(240, 183, 58, 0.15);
+            color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .ppdb-form-preview {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 32px;
+        }
+        .form-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 16px;
+        }
+        .form-tab {
+            font-size: 12px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            color: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+        .form-tab.active {
+            background: var(--gold);
+            color: var(--navy-deep);
+            font-weight: 600;
+        }
+        .form-field {
+            margin-bottom: 18px;
+        }
+        .form-field label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+            display: block;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .form-field input, .form-field select {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .form-field input:focus, .form-field select:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(240, 183, 58, 0.05);
+        }
+        .form-field input::placeholder { color: rgba(255,255,255,0.3); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .form-progress {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+        .progress-step {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+        }
+        .progress-step.done { background: var(--gold); }
+        .form-progress-text {
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+            text-align: right;
+            margin-bottom: 16px;
+        }
+
+        /* Achievements */
+        .achievements {
+            background: var(--paper);
+        }
+        .ach-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 24px;
+        }
+        .ach-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .ach-card.featured {
+            background: var(--navy-deep);
+            color: #fff;
+            grid-row: span 2;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .ach-card.featured::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(240, 183, 58, 0.2) 0%, transparent 70%);
+        }
+        .ach-card.featured .quote {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 24px;
+            line-height: 1.4;
+            color: #fff;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        .ach-card.featured .quote::before {
+            content: '"';
+            font-size: 80px;
+            color: var(--gold);
+            position: absolute;
+            top: -40px;
+            left: -10px;
+            line-height: 1;
+            font-family: 'Fraunces', serif;
+        }
+        .ach-attr {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .ach-attr-name { font-weight: 600; }
+        .ach-attr-meta { font-size: 12px; color: var(--gold-soft); }
+
+        .ach-card .ach-year {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--gold);
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+        .ach-card h5 {
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--navy-deep);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .ach-card p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* CTA section */
+        .cta-section {
+            padding: 120px 40px;
+            text-align: center;
+            background:
+                    radial-gradient(circle at 30% 20%, rgba(240, 183, 58, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 70% 80%, rgba(11, 58, 110, 0.06) 0%, transparent 50%),
+                    var(--cream);
+        }
+        .cta-section .arabic {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .cta-section h3 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--navy-deep);
+            max-width: 800px;
+            margin: 0 auto 24px;
+            letter-spacing: -0.02em;
+        }
+        .cta-section h3 em { font-style: italic; font-weight: 400; }
+        .cta-section p {
+            font-size: 17px;
+            color: var(--muted);
+            max-width: 580px;
+            margin: 0 auto 40px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-deep);
+            color: rgba(255,255,255,0.7);
+            padding: 80px 40px 40px;
+        }
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        .footer-brand h4 {
+            font-family: 'Fraunces', serif;
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .footer-brand p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .footer-col h5 {
+            color: var(--gold);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+        .footer-col a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover { color: var(--gold); }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-bottom .credit {
+            color: var(--gold-soft);
+        }
+        .footer-bottom .credit a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Modal for clickable feedback */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 35, 71, 0.6);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            animation: fadeIn 0.2s;
+        }
+        .modal-backdrop.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.3s;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+        .modal h4 {
+            font-family: 'Fraunces', serif;
+            font-size: 24px;
+            color: var(--navy-deep);
+            margin-bottom: 12px;
+        }
+        .modal p {
+            color: var(--muted);
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+        .modal button {
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Demo banner */
+        .demo-banner {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--navy-deep);
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 99;
+            max-width: 280px;
+            border: 1px solid var(--gold);
+        }
+        .demo-banner strong { color: var(--gold); display: block; margin-bottom: 4px; }
+        .demo-banner a { color: var(--gold-soft); text-decoration: underline; }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            nav { padding: 12px 20px; }
+            .nav-links { display: none; }
+            .hero { padding: 60px 20px 80px; }
+            .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+            .hero-visual { height: 400px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+            .stat-num { font-size: 40px; }
+            section.content { padding: 60px 20px; }
+            .programs-grid { grid-template-columns: 1fr; }
+            .ppdb-section { padding: 60px 20px; }
+            .ppdb-grid { grid-template-columns: 1fr; gap: 40px; }
+            .ach-grid { grid-template-columns: 1fr; }
+            .ach-card.featured { grid-row: auto; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .demo-banner { bottom: 10px; right: 10px; max-width: 240px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Demo banner -->
+<div class="demo-banner">
+    <strong>🎨 Demo Preview</strong>
+    Mockup desain oleh <a href="https://aidiladam.com" target="_blank">aidiladam.com</a>
+</div>
+
+<!-- Announcement -->
+<div class="announcement">
+    <span class="pulse"></span>
+    <strong>PPDB 2026/2027 dibuka</strong> · Pendaftaran online tersedia · Kuota terbatas
+</div>
+
+<!-- Navigation -->
+<nav>
+    <a href="#" class="logo">
+        <div class="logo-mark">ن</div>
+        <div class="logo-text">
+            <h1>SMK Nuurul Bayan</h1>
+            <span>Est. 2003 · Terakreditasi A</span>
+        </div>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#program">Program Keahlian</a></li>
+        <li><a href="#ppdb">PPDB Online</a></li>
+        <li><a href="#prestasi">Prestasi</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <button class="btn-primary" onclick="openModal()">Daftar Sekarang →</button>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-grid">
+        <div>
+            <div class="eyebrow"><span class="dot"></span>Penerimaan Peserta Didik Baru 2026</div>
+            <h2>
+                Mendidik <em>generasi</em> berakhlak,<br>
+                <span class="underline">berprestasi</span>, dan siap kerja.
+            </h2>
+            <p class="lead">
+                SMK Nuurul Bayan memadukan pembentukan karakter Islami dengan kompetensi profesional yang relevan dengan dunia industri. Lulusan kami telah berkarir di perusahaan nasional dan melanjutkan studi ke perguruan tinggi terkemuka.
+            </p>
+            <div class="hero-cta">
+                <button class="btn-primary btn-large" onclick="openModal()">Daftar PPDB Online →</button>
+                <a href="#program" class="ghost-link">Lihat Program Keahlian →</a>
+            </div>
+
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <div class="meta-icon">✓</div>
+                    <div>
+                        <strong>Akreditasi A</strong>
+                        BAN-S/M
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon">★</div>
+                    <div>
+                        <strong>22+ Tahun</strong>
+                        Berdiri sejak 2003
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon">▲</div>
+                    <div>
+                        <strong>3.000+</strong>
+                        Alumni tersebar
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-card main">
+                <h3>PPDB Gelombang I<br>ditutup dalam:</h3>
+                <p>Daftar sekarang sebelum kuota habis</p>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-num">42</span>
+                        <div class="countdown-label">Hari</div>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-num">18</span>
+                        <div class="countdown-label">Jam</div>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-num">26</span>
+                        <div class="countdown-label">Menit</div>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-num">09</span>
+                        <div class="countdown-label">Detik</div>
+                    </div>
+                </div>
+            </div>
+            <div class="visual-card float">
+                <div class="float-header">
+                    <div class="float-avatar">A</div>
+                    <div>
+                        <div class="float-name">Ahmad Fauzi</div>
+                        <div class="float-meta">No. 2026-0341</div>
+                    </div>
+                </div>
+                <div class="float-status">Berkas Diverifikasi</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+    <div class="stats-grid">
+        <div>
+            <div class="stat-num">98<sup>%</sup></div>
+            <div class="stat-label">Tingkat Kelulusan</div>
+        </div>
+        <div>
+            <div class="stat-num">75<sup>%</sup></div>
+            <div class="stat-label">Terserap Industri</div>
+        </div>
+        <div>
+            <div class="stat-num">5</div>
+            <div class="stat-label">Program Keahlian</div>
+        </div>
+        <div>
+            <div class="stat-num">120<sup>+</sup></div>
+            <div class="stat-label">Mitra Industri</div>
+        </div>
+    </div>
+</section>
+
+<!-- Programs -->
+<section class="content" id="program">
+    <div class="section-head">
+        <div class="eyebrow"><span class="dot"></span>Program Keahlian</div>
+        <h3>Lima jurusan <em>unggulan</em>, dirancang untuk dunia kerja masa kini.</h3>
+        <p>Setiap program keahlian kami didesain bekerja sama dengan industri, memberikan siswa kompetensi praktis yang relevan, sertifikasi profesi, dan jaringan magang yang nyata.</p>
+    </div>
+
+    <div class="programs-grid">
+        <div class="program-card" onclick="openModal()">
+            <div class="program-icon">⚙️</div>
+            <span class="tag">Akreditasi A</span>
+            <h4>Teknik Komputer & Jaringan</h4>
+            <p>Networking, sistem operasi, troubleshooting hardware. Sertifikasi Mikrotik & Cisco.</p>
+            <div class="arrow">Pelajari →</div>
+        </div>
+        <div class="program-card" onclick="openModal()">
+            <div class="program-icon">▣</div>
+            <span class="tag">Akreditasi A</span>
+            <h4>Rekayasa Perangkat Lunak</h4>
+            <p>Pengembangan aplikasi web & mobile, database, project-based learning dengan industri.</p>
+            <div class="arrow">Pelajari →</div>
+        </div>
+        <div class="program-card" onclick="openModal()">
+            <div class="program-icon">★</div>
+            <span class="tag">Akreditasi A</span>
+            <h4>Multimedia</h4>
+            <p>Desain grafis, videografi, animasi. Studio produksi profesional dengan peralatan industri.</p>
+            <div class="arrow">Pelajari →</div>
+        </div>
+        <div class="program-card" onclick="openModal()">
+            <div class="program-icon">◈</div>
+            <span class="tag">Akreditasi B</span>
+            <h4>Akuntansi & Keuangan Lembaga</h4>
+            <p>Pembukuan, pajak, software akuntansi (Accurate, Zahir). Mitra dengan kantor akuntan publik.</p>
+            <div class="arrow">Pelajari →</div>
+        </div>
+        <div class="program-card" onclick="openModal()">
+            <div class="program-icon">●</div>
+            <span class="tag">Akreditasi A</span>
+            <h4>Otomatisasi Tata Kelola Perkantoran</h4>
+            <p>Administrasi modern, korespondensi bisnis, kearsipan digital, soft skill profesional.</p>
+            <div class="arrow">Pelajari →</div>
+        </div>
+        <div class="program-card" onclick="openModal()">
+            <div class="program-icon">◆</div>
+            <span class="tag">Baru 2026</span>
+            <h4>Bisnis Daring & Pemasaran</h4>
+            <p>Digital marketing, e-commerce, social media management, analytics. Praktik nyata dengan UMKM.</p>
+            <div class="arrow">Pelajari →</div>
+        </div>
+    </div>
+</section>
+
+<!-- PPDB Section -->
+<section class="ppdb-section" id="ppdb">
+    <div class="ppdb-grid">
+        <div class="ppdb-content">
+            <div class="eyebrow"><span class="dot"></span>PPDB Online 2026/2027</div>
+            <h3>Daftar dari rumah,<br>cepat dan mudah.</h3>
+            <p>Tidak perlu antre. Seluruh proses pendaftaran, upload berkas, hingga pengumuman kelulusan dapat dilakukan secara online. Status pendaftaran dapat dipantau real-time oleh orang tua.</p>
+
+            <ul class="ppdb-steps">
+                <li>
+                    <div class="step-num">1</div>
+                    <div>
+                        <strong>Isi formulir online</strong> — data calon siswa dan orang tua
+                    </div>
+                </li>
+                <li>
+                    <div class="step-num">2</div>
+                    <div>
+                        <strong>Upload dokumen</strong> — KK, ijazah, foto, akta kelahiran
+                    </div>
+                </li>
+                <li>
+                    <div class="step-num">3</div>
+                    <div>
+                        <strong>Pembayaran online</strong> — QRIS atau transfer bank
+                    </div>
+                </li>
+                <li>
+                    <div class="step-num">4</div>
+                    <div>
+                        <strong>Cek status & pengumuman</strong> — notifikasi via WhatsApp & email
+                    </div>
+                </li>
+            </ul>
+
+            <button class="btn-primary btn-gold btn-large" onclick="openModal()">Mulai Pendaftaran Online →</button>
+        </div>
+
+        <div class="ppdb-form-preview">
+            <div class="form-progress">
+                <div class="progress-step done"></div>
+                <div class="progress-step done"></div>
+                <div class="progress-step"></div>
+                <div class="progress-step"></div>
+            </div>
+            <div class="form-progress-text">Langkah 2 dari 4 · Data Calon Siswa</div>
+
+            <div class="form-tabs">
+                <div class="form-tab">Akun</div>
+                <div class="form-tab active">Data Diri</div>
+                <div class="form-tab">Berkas</div>
+                <div class="form-tab">Pembayaran</div>
+            </div>
+
+            <div class="form-field">
+                <label>Nama Lengkap</label>
+                <input type="text" placeholder="Sesuai akta kelahiran" value="Ahmad Fauzi Ramadhan">
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label>NISN</label>
+                    <input type="text" placeholder="10 digit" value="0098765432">
+                </div>
+                <div class="form-field">
+                    <label>Asal Sekolah</label>
+                    <input type="text" placeholder="SMP/MTs" value="MTs Al-Hidayah">
+                </div>
+            </div>
+            <div class="form-field">
+                <label>Program Keahlian Pilihan</label>
+                <select>
+                    <option>Rekayasa Perangkat Lunak</option>
+                    <option>Teknik Komputer & Jaringan</option>
+                    <option>Multimedia</option>
+                </select>
+            </div>
+
+            <button class="btn-primary btn-gold" style="width: 100%; margin-top: 12px; padding: 14px;">Lanjut ke Berkas →</button>
+        </div>
+    </div>
+</section>
+
+<!-- Achievements -->
+<section class="content achievements" style="max-width: none;" id="prestasi">
+    <div style="max-width: 1280px; margin: 0 auto;">
+        <div class="section-head">
+            <div class="eyebrow"><span class="dot"></span>Prestasi & Testimoni</div>
+            <h3>Bukti nyata dari <em>alumni</em> dan komunitas kami.</h3>
+        </div>
+
+        <div class="ach-grid">
+            <div class="ach-card featured">
+                <div>
+                    <p class="quote">SMK Nuurul Bayan tidak hanya membekali saya dengan keahlian teknis, tetapi juga karakter yang kuat. Saya merasa siap menghadapi dunia kerja sejak hari pertama.</p>
+                </div>
+                <div class="ach-attr">
+                    <div class="float-avatar">R</div>
+                    <div>
+                        <div class="ach-attr-name">Rina Permata</div>
+                        <div class="ach-attr-meta">Alumni 2022 · UI/UX Designer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ach-card">
+                <div class="ach-year">2025</div>
+                <h5>Juara 1 LKS Tingkat Provinsi</h5>
+                <p>IT Software Solutions for Business — Tingkat Provinsi Banten</p>
+            </div>
+
+            <div class="ach-card">
+                <div class="ach-year">2024</div>
+                <h5>Juara 2 Web Technologies</h5>
+                <p>Lomba Kompetensi Siswa Tingkat Nasional, Surabaya</p>
+            </div>
+
+            <div class="ach-card">
+                <div class="ach-year">2024</div>
+                <h5>Mitra Industri Tahun Ini</h5>
+                <p>Penghargaan Kerjasama Sekolah-Industri dari Disnakerprov</p>
+            </div>
+
+            <div class="ach-card">
+                <div class="ach-year">2023</div>
+                <h5>Akreditasi A Sekolah</h5>
+                <p>Skor 94/100 dari Badan Akreditasi Nasional Sekolah/Madrasah</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="arabic">khairu n-nāsi anfa'uhum lin-nās</div>
+    <h3>Sebaik-baik manusia adalah yang <em>paling bermanfaat</em> bagi sesamanya.</h3>
+    <p>Mari menjadi bagian dari keluarga besar SMK Nuurul Bayan. Daftarkan putra-putri Anda di gelombang PPDB pertama dan dapatkan potongan biaya pendaftaran.</p>
+    <button class="btn-primary btn-large" onclick="openModal()">Mulai Pendaftaran →</button>
+</section>
+
+<!-- Footer -->
+<footer id="kontak">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <h4>SMK Nuurul Bayan</h4>
+            <p>SMK Lebih Baik, Lebih Baik SMK Nuurul Bayan. Membentuk generasi yang berakhlak, berprestasi, dan siap menghadapi tantangan masa depan.</p>
+            <div style="display: flex; gap: 12px;">
+                <a href="#" style="width: 36px; height: 36px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center;">IG</a>
+                <a href="#" style="width: 36px; height: 36px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center;">FB</a>
+                <a href="#" style="width: 36px; height: 36px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center;">YT</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h5>Sekolah</h5>
+            <ul>
+                <li><a href="#">Profil</a></li>
+                <li><a href="#">Visi & Misi</a></li>
+                <li><a href="#">Struktur Organisasi</a></li>
+                <li><a href="#">Fasilitas</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Akademik</h5>
+            <ul>
+                <li><a href="#">Program Keahlian</a></li>
+                <li><a href="#">Kalender Akademik</a></li>
+                <li><a href="#">PPDB Online</a></li>
+                <li><a href="#">Berita & Kegiatan</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Kontak</h5>
+            <ul>
+                <li>Jl. Raya Cipanas No. 17<br>Lebak, Banten</li>
+                <li>(0252) 123-4567</li>
+                <li>info@smknuurulbayan.sch.id</li>
+                <li>Senin–Jumat, 07:00–15:00</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div>© 2026 SMK Nuurul Bayan. Hak cipta dilindungi.</div>
+        <div class="credit">Mockup desain oleh <a href="https://aidiladam.com" target="_blank">aidiladam.com</a></div>
+    </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+        <div class="modal-icon">✓</div>
+        <h4>Demo Mockup</h4>
+        <p>Ini adalah preview interaktif. Pada website final, tombol ini akan mengarahkan ke alur PPDB online lengkap dengan upload berkas, pembayaran QRIS, dan dashboard status pendaftaran.</p>
+        <button onclick="closeModal()">Mengerti</button>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+        document.getElementById('modal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        document.getElementById('modal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href !== '#') {
+                e.preventDefault();
+                document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Live countdown
+    function updateCountdown() {
+        const target = new Date();
+        target.setDate(target.getDate() + 42);
+        target.setHours(target.getHours() + 18);
+
+        const now = new Date();
+        const diff = target - now;
+        if (diff < 0) return;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        const items = document.querySelectorAll('.countdown-num');
+        if (items.length === 4) {
+            items[0].textContent = String(days).padStart(2, '0');
+            items[1].textContent = String(hours).padStart(2, '0');
+            items[2].textContent = String(minutes).padStart(2, '0');
+            items[3].textContent = String(seconds).padStart(2, '0');
+        }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
